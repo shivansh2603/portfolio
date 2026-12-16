@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# Shivansh Prasad — Portfolio
+
+Personal portfolio of **Shivansh Prasad**, a Flutter & Android developer based in Ahmedabad, India.
+
+It's a single-page, scroll-driven site: a 3D phone that spins between projects, text that animates in as you scroll, and a layout that works on phones as well as desktops.
+
+## Built with
+
+- [Astro](https://astro.build) — static site framework
+- [Tailwind CSS](https://tailwindcss.com) — styling
+- [Three.js](https://threejs.org) — the 3D phone
+- [GSAP](https://gsap.com) + ScrollTrigger — scroll animations
+- [Lenis](https://github.com/darkroomengineering/lenis) — smooth scrolling
+
+## Run it locally
+
+Requires Node.js 22 or newer (the exact version is in `.node-version`).
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then open http://localhost:4321.
 
-## 🚀 Project Structure
+| Command           | What it does                                  |
+| :---------------- | :-------------------------------------------- |
+| `npm run dev`     | Starts the dev server at `localhost:4321`     |
+| `npm run build`   | Builds the production site into `dist/`       |
+| `npm run preview` | Serves the production build locally           |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── data/site.ts        All the text: profile, projects, experience, skills
+├── pages/index.astro   The page, with sections in order
+├── layouts/            The HTML shell: fonts, meta tags
+├── components/         One file per section (Hero, Work, About, …)
+├── scripts/            3D phone scene and scroll animations
+└── styles/global.css   Theme colours and fonts
+public/
+└── screens/            App screens shown on the 3D phone
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+To change the content, edit `src/data/site.ts`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Contact
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Email: [prasadshivansh66@gmail.com](mailto:prasadshivansh66@gmail.com)
+- LinkedIn: [prasadshivansh26](https://www.linkedin.com/in/prasadshivansh26/)
+- GitHub: [shivansh2603](https://github.com/shivansh2603)
