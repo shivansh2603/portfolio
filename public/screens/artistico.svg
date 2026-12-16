@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 585" width="1080" height="2340" preserveAspectRatio="xMidYMid slice" font-family="Geist, Helvetica, Arial, sans-serif">
+	<defs>
+		<linearGradient id="banner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45" /><stop offset="1" stop-color="#e2336b" /></linearGradient>
+	</defs>
+	<rect width="270" height="585" fill="#14111c" />
+	<text x="24" y="30" font-size="13" font-weight="600" fill="#fff">9:41</text>
+	<text x="20" y="74" font-size="20" font-weight="800" fill="#fff">Artistico</text>
+	<circle cx="236" cy="68" r="12" fill="#2a2536" /><circle cx="236" cy="68" r="4" fill="#ff7a45" />
+	<rect x="14" y="92" width="242" height="82" rx="16" fill="url(#banner)" />
+	<text x="28" y="120" font-size="11" font-weight="600" fill="#ffe3d6">Weekly challenge</text>
+	<text x="28" y="144" font-size="18" font-weight="800" fill="#fff">Monsoon colours</text>
+	<text x="28" y="162" font-size="11" fill="#ffe3d6">2 days left · 318 entries</text>
+	<rect x="14" y="186" width="116" height="150" rx="12" fill="#2b4c7e" />
+	<circle cx="72" cy="246" r="34" fill="#f4c95d" /><rect x="14" y="282" width="116" height="54" rx="0" fill="#1d3557" />
+	<rect x="140" y="186" width="116" height="96" rx="12" fill="#e9d8c4" />
+	<path d="M150 266 q30 -60 60 -20 t36 -14" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round" />
+	<rect x="140" y="292" width="116" height="140" rx="12" fill="#3d2c5c" />
+	<polygon points="160,410 198,320 236,410" fill="#f78fb3" /><circle cx="214" cy="336" r="12" fill="#fff4c2" />
+	<rect x="14" y="346" width="116" height="86" rx="12" fill="#0f766e" />
+	<circle cx="50" cy="390" r="22" fill="#5eead4" opacity=".8" /><circle cx="84" cy="380" r="16" fill="#ccfbf1" opacity=".7" />
+	<rect x="14" y="442" width="242" height="74" rx="12" fill="#221d2e" />
+	<circle cx="40" cy="468" r="12" fill="#ff7a45" />
+	<text x="60" y="466" font-size="12" font-weight="700" fill="#fff">Riya posted in Sketches</text>
+	<text x="60" y="483" font-size="11" fill="#a69fb8">“Night market, ink on paper”</text>
+	<text x="60" y="503" font-size="11" fill="#ff7a45">♥ 214 · 18 replies</text>
+	<rect x="0" y="530" width="270" height="55" fill="#0e0c14" />
+	<g fill="#6f6882"><circle cx="45" cy="556" r="5" /><circle cx="100" cy="556" r="5" /><circle cx="170" cy="556" r="5" /><circle cx="225" cy="556" r="5" /></g>
+	<circle cx="135" cy="556" r="14" fill="#ff7a45" /><path d="M129 556 h12 M135 550 v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+</svg>
