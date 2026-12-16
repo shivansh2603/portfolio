@@ -1,0 +1,22 @@
+---
+import { site, facts } from '../data/site';
+---
+
+<section id="top" class="relative z-10 flex min-h-svh flex-col justify-end px-5 pt-[50svh] pb-8 md:pt-24 [.no-3d_&]:pt-24 sm:px-8 md:pb-10">
+	<div class="mx-auto w-full max-w-7xl">
+		<p data-hero class="font-mono text-xs tracking-wide text-dim">{site.role} — {site.location}</p>
+		<h1 data-hero-name class="mt-5 text-[clamp(4.2rem,15vw,13rem)] leading-[0.82] font-semibold tracking-[-0.065em]">
+			<span class="block">{site.first}</span>
+			<span class="block">{site.last}<span class="text-lime">.</span></span>
+		</h1>
+		<p data-hero class="mt-7 max-w-md text-lg leading-snug text-ink/85 md:text-xl">{site.intro}</p>
+		<dl data-hero class="mt-10 grid gap-x-8 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-3">
+			{facts.map((f) => (
+				<div class="flex gap-3 sm:block">
+					<dt class="w-20 shrink-0 font-mono text-xs text-dim sm:w-auto">{f.label}</dt>
+					<dd class="sm:mt-1">{f.value}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
+</section>

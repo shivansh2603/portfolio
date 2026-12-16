@@ -1,13 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import Skills from '../components/Skills.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { site, projects } from '../data/site';
+
+const sceneData = JSON.stringify(projects.map((p) => ({ screen: p.screen, bg: p.bg, glow: p.glow })));
 ---
 
-<Layout title="Portfolio">
-	<main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6">
-		<p class="text-sm font-semibold text-sky-600">Setup works</p>
-		<h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Portfolio coming soon</h1>
-		<p class="text-lg text-slate-600 dark:text-slate-400">
-			Astro and Tailwind are running. The real design and content come next.
-		</p>
+<Layout title={`${site.name} · ${site.role}`} description={`${site.name}, ${site.role.toLowerCase()} in ${site.location}. ${site.intro}`}>
+	<canvas id="scene" data-projects={sceneData} class="pointer-events-none fixed inset-0 z-0 h-lvh w-full opacity-0 transition-opacity duration-1000" aria-hidden="true"></canvas>
+	<Header />
+	<main>
+		<Hero />
+		<Work />
+		<Skills />
+		<About />
+		<Experience />
+		<Contact />
 	</main>
+	<Footer />
 </Layout>
+
+<script>
+	import '../scripts/motion';
+</script>

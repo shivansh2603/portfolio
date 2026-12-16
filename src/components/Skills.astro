@@ -1,0 +1,16 @@
+---
+import { marquee } from '../data/site';
+---
+
+<section class="relative z-10 overflow-hidden border-y border-line py-10 md:py-14" aria-label="Technologies I use">
+	{marquee.map((row, r) => (
+		<div class:list={['marquee', r === 1 && 'reverse mt-4 md:mt-6']} aria-hidden={r === 1 ? 'true' : undefined}>
+			{[...row, ...row].map((item) => (
+				<span class:list={['flex items-center gap-8 pr-8 text-5xl font-semibold tracking-[-0.04em] whitespace-nowrap md:gap-12 md:pr-12 md:text-8xl', r === 1 && 'text-transparent [-webkit-text-stroke:1px_#5b5e68]']}>
+					{item}
+					<span class="size-3 rounded-full bg-lime md:size-4"></span>
+				</span>
+			))}
+		</div>
+	))}
+</section>

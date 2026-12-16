@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 border-t border-line">
+	<div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-dim sm:flex-row sm:items-center sm:justify-between sm:px-8">
+		<p>© {year} {site.name}</p>
+		<p>Built with Astro, Three.js and GSAP</p>
+		<a href="#top" class="text-ink transition hover:text-lime">Back to top ↑</a>
+	</div>
+</footer>
