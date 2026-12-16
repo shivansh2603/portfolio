@@ -1,7 +1,13 @@
 ---
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
-import '@fontsource/instrument-serif/400-italic.css';
+// Fonts used by the Marginalia design, hosted with the site (no Google Fonts requests).
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/caveat/400.css';
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/600.css';
+import '@fontsource/poppins/300.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
 import '../styles/global.css';
 
 interface Props {
@@ -9,7 +15,7 @@ interface Props {
 	description?: string;
 }
 
-const { title, description = 'Flutter developer portfolio' } = Astro.props;
+const { title, description = 'Flutter & Android developer portfolio' } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,16 +24,14 @@ const { title, description = 'Flutter developer portfolio' } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#08090c" />
+		<meta name="theme-color" content="#ecebe7" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<title>{title}</title>
-		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
-	<body class="min-h-screen overflow-x-clip">
+	<body>
 		<slot />
-		<div class="grain" aria-hidden="true"></div>
 	</body>
 </html>

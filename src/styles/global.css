@@ -1,92 +1,9 @@
 @import "tailwindcss";
 
-@theme {
-	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
-	--font-serif: "Instrument Serif", Georgia, serif;
-
-	--color-night: #08090c;
-	--color-ink: #f2f2ee;
-	--color-dim: #8d909a;
-	--color-line: #24262d;
-	--color-lime: #d4ff3f;
-}
-
-:root {
-	--bg: #08090c;
-	--glow: #d4ff3f;
-}
-
-@layer base {
-	html {
-		background: var(--bg);
-	}
-	body {
-		@apply font-sans text-ink antialiased;
-		background: var(--bg);
-	}
-	::selection {
-		@apply bg-lime text-night;
-	}
-	:focus-visible {
-		@apply outline-2 outline-offset-4 outline-lime;
-	}
-	em {
-		@apply font-serif font-normal italic;
-		letter-spacing: -0.01em;
-	}
-}
-
-/* Film grain over everything */
-.grain {
-	position: fixed;
-	inset: -50%;
-	z-index: 60;
-	pointer-events: none;
-	opacity: 0.07;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Phone image shown only when the 3D phone can't run */
-.phone-fallback {
-	display: none;
-}
-html.no-3d .phone-fallback {
-	display: block;
-}
-html.no-3d #scene {
-	display: none;
-}
-
-/* Endless rows in the skills section */
-.marquee {
-	display: flex;
-	width: max-content;
-	animation: marquee 38s linear infinite;
-}
-.marquee.reverse {
-	animation-direction: reverse;
-}
-@keyframes marquee {
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-/* Hide animated text until the script has split it, so it doesn't flash */
-html.js [data-split],
-html.js [data-hero],
-html.js [data-hero-name] {
-	visibility: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.marquee {
-		animation: none;
-	}
-	html.js [data-split],
-	html.js [data-hero],
-	html.js [data-hero-name] {
-		visibility: visible;
-	}
+/* The Marginalia design styles itself (see src/components/marginalia).
+   These only set the page background, so nothing flashes before it loads. */
+html,
+body {
+	margin: 0;
+	background: #ecebe7;
 }

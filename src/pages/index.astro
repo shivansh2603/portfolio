@@ -1,32 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Work from '../components/Work.astro';
-import Skills from '../components/Skills.astro';
-import About from '../components/About.astro';
-import Experience from '../components/Experience.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import { site, projects } from '../data/site';
-
-const sceneData = JSON.stringify(projects.map((p) => ({ screen: p.screen, bg: p.bg, glow: p.glow })));
+import MarginaliaPortfolio from '../components/marginalia/MarginaliaPortfolio';
+import { site, portfolio } from '../data/site';
 ---
 
-<Layout title={`${site.name} · ${site.role}`} description={`${site.name}, ${site.role.toLowerCase()} in ${site.location}. ${site.intro}`}>
-	<canvas id="scene" data-projects={sceneData} class="pointer-events-none fixed inset-0 z-0 h-lvh w-full opacity-0 transition-opacity duration-1000" aria-hidden="true"></canvas>
-	<Header />
+<Layout title={`${site.name} · ${site.role}`} description={site.description}>
 	<main>
-		<Hero />
-		<Work />
-		<Skills />
-		<About />
-		<Experience />
-		<Contact />
+		<!-- client:load: Astro renders the HTML ahead of time, then the animations start in the browser -->
+		<MarginaliaPortfolio client:load {...portfolio} />
 	</main>
-	<Footer />
 </Layout>
-
-<script>
-	import '../scripts/motion';
-</script>
