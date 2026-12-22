@@ -1,9 +1,12 @@
 // Cloudflare hosting. The site is fully static: `npm run build` writes it to
 // ./dist and Cloudflare serves those files as they are. The name must match
-// the project name in the Cloudflare dashboard.
+// the project name in the Cloudflare dashboard. workers_dev keeps the free
+// portfolio.<account>.workers.dev address switched on with every deploy.
 {
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist"
   }
