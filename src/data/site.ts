@@ -98,13 +98,14 @@ export const portfolio: MarginaliaPortfolioTemplateProps = {
 	],
 
 	// ---------- Skills
+	// mark: flutter, dart, kotlin, firebase, androidstudio, git and figma show the real logo; anything else shows as letters
 	tools: [
 		{ name: 'Flutter', mark: 'flutter', bg: '#ffffff', fg: '#02569b', note: 'every day, in production' },
-		{ name: 'Dart', mark: 'Da', bg: '#0175c2', fg: '#ffffff', note: 'the language I think in' },
-		{ name: 'Kotlin', mark: 'Kt', bg: '#7f52ff', fg: '#ffffff', note: 'Jetpack Compose for native Android' },
-		{ name: 'Firebase', mark: 'Fb', bg: '#ffca28', fg: '#1d1d1f', note: 'auth, real-time sync and push' },
-		{ name: 'Android Studio', mark: 'AS', bg: '#3ddc84', fg: '#073042', note: 'where the apps get built' },
-		{ name: 'Git', mark: 'Git', bg: '#f05032', fg: '#ffffff', note: 'small commits, clear messages' },
+		{ name: 'Dart', mark: 'dart', bg: '#ffffff', fg: '#242426', note: 'the language I think in' },
+		{ name: 'Kotlin', mark: 'kotlin', bg: '#ffffff', fg: '#242426', note: 'Jetpack Compose for native Android' },
+		{ name: 'Firebase', mark: 'firebase', bg: '#ffffff', fg: '#242426', note: 'auth, real-time sync and push' },
+		{ name: 'Android Studio', mark: 'androidstudio', bg: '#ffffff', fg: '#242426', note: 'where the apps get built' },
+		{ name: 'Git', mark: 'git', bg: '#ffffff', fg: '#242426', note: 'small commits, clear messages' },
 	],
 	toolNote: 'hover a tool',
 	skillsIntro:

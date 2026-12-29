@@ -3,7 +3,7 @@
 // Based on the Marginalia Portfolio Template by Kedhareswer Naidu
 // (https://kedhar.pages.dev), MIT License: see LICENSE in this folder.
 // Changes for this portfolio: an Experience sheet, phones that can show real
-// app screenshots (`shots`), and a Flutter logo tile. Then a polish pass: a
+// app screenshots (`shots`), and real logos on the tool tiles. Then a polish pass: a
 // pen-nib cursor with an ink trail on every sheet, an "open to work" rubber
 // stamp on the cover, printed-paper grain, page edges that lift as the next
 // sheet slides over, running folios with page numbers, an at-a-glance strip,
@@ -932,6 +932,7 @@ const CSS = `
 .mgn-tools{position:relative;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2cqi,16px);margin-top:clamp(26px,3cqi,44px);padding:14px 18px;width:max-content;max-width:100%}
 .mgn-tool{position:relative;width:clamp(50px,5cqi,74px);aspect-ratio:1;border-radius:24%;display:grid;place-items:center;font-weight:600;font-size:clamp(16px,1.7cqi,24px);letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -14px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.9,.2,1.3);font-family:var(--mgn-body)}
 .mgn-tool svg{width:46%}
+.mgn-tool .mgn-logo{width:58%}
 .mgn-tool:hover,.mgn-tool:focus-visible,.mgn-tool[data-on=true]{transform:translateY(-8px) rotate(-6deg) scale(1.08)}
 .mgn-tool-note{min-height:2.2em;margin-top:6px;font-size:clamp(20px,2cqi,28px);padding-left:18px}
 .mgn-books{position:relative;justify-self:center;width:min(100%,360px)}
@@ -1090,6 +1091,8 @@ const CSS = `
   .mgn-fact:nth-child(even){transform:translateY(26px)}
 }
 @container (max-width:520px){
+  .mgn-tools{flex-wrap:nowrap;gap:8px;width:100%;padding:14px 10px}
+  .mgn-tool{flex:1 1 0;min-width:0;width:auto}
   .mgn-bar{grid-template-columns:auto 1fr;font-size:11px}
   .mgn-bar>:first-child{display:none}
   .mgn-bar>:nth-child(2){justify-self:start}
@@ -1338,6 +1341,64 @@ function FlutterMark() {
       <path d="M156.567 145.397L72.15 229.815l48.984 49.716 48.71-48.71 85.425-85.424z" fill="#47c5fb" />
       <path d="M121.133 279.531l37.082 37.082h97.052l-85.425-85.792z" fill="#00569e" />
       <path d="M71.6 230.364l48.8-48.8 49.441 49.258-48.709 48.71z" fill="#00b5f8" />
+    </svg>
+  )
+}
+
+/** Tool logos in their official colours, keyed by a tool's `mark`. Drawings from
+ *  Devicon (https://devicon.dev), MIT License, Copyright (c) 2015 konpa. The
+ *  logos are trademarks of their owners. */
+const TOOL_LOGOS: Record<string, React.ReactNode> = {
+  dart: (
+    <>
+      <path fill="#00c4b3" d="M35.2 34.9l-8.3-8.3v59.7l.1 2.8c0 1.3.2 2.8.7 4.3l65.6 23.1 16.3-7.2-74.4-74.4z" />
+      <path d="M27.7 93.4zm81.9 15.9l-16.3 7.2-65.4-23.1c1.3 4.8 4 10.1 7 13.2l21.3 21.2 47.6.1 5.8-18.6z" fill="#22d3c5" />
+      <path fill="#0075c9" d="M1.7 65.1C-.4 67.3.7 72 4 75.5l14.7 14.8 9.2 3.3c-.3-1.5-.7-3-.7-4.3l-.1-2.8-.2-59.8m82.7 82.6l7.2-16.4-23-65.6c-1.5-.3-3-.6-4.3-.7l-2.9-.1-59.6.1" />
+      <path d="M93.6 27.3c.2 0 .2 0 0 0 .2 0 .2 0 0 0zm16 82l17.7-5.8V54.8l-20.4-20.5c-3-3-8.3-5.8-13.2-7l23.1 65.6" fill="#00a8e1" />
+      <path fill="#00c4b3" d="M90.5 18.2L75.7 3.5c-3.4-3.4-8-4.4-10.4-2.3L26.9 26.6h59.5l2.9.1c1.3 0 2.8.2 4.3.7l-3.1-9.2z" />
+    </>
+  ),
+  kotlin: (
+    <>
+      <defs><linearGradient id="mgn-kotlin" x1="500.003" x2="-.097" y1="579.106" y2="1079.206" gradientTransform="translate(15.534 -96.774) scale(.1939)" gradientUnits="userSpaceOnUse"><stop offset=".003" stopColor="#e44857"/><stop offset=".469" stopColor="#c711e1"/><stop offset="1" stopColor="#7f52ff"/></linearGradient></defs>
+      <path fill="url(#mgn-kotlin)" d="M112.484 112.484H15.516V15.516h96.968L64 64Zm0 0" />
+    </>
+  ),
+  firebase: (
+    <>
+      <path fill="#ffa000" d="M17.474 103.276 33.229 2.462a2.91 2.91 0 0 1 5.44-.924l16.294 30.39 6.494-12.366a2.91 2.91 0 0 1 5.15 0l43.97 83.714H17.474Z" />
+      <path fill="#f57c00" d="M71.903 64.005 54.955 31.913l-37.481 71.363Z" />
+      <path fill="#ffca28" d="M110.577 103.276 98.51 28.604a2.913 2.913 0 0 0-1.984-2.286 2.906 2.906 0 0 0-2.94.714l-76.112 76.243 42.115 23.618a8.728 8.728 0 0 0 8.51 0l42.478-23.618Z" />
+      <path fill="#fff" fillOpacity=".2" d="M98.51 28.604a2.913 2.913 0 0 0-1.984-2.286 2.906 2.906 0 0 0-2.94.713L78.479 42.178 66.6 19.562a2.91 2.91 0 0 0-5.15 0l-6.494 12.365L38.662 1.538A2.91 2.91 0 0 0 35.605.044a2.907 2.907 0 0 0-2.384 2.425L17.474 103.276h-.051l.05.058.415.204 75.676-75.764a2.91 2.91 0 0 1 4.932 1.571l11.965 74.003.116-.073L98.51 28.603Zm-80.898 74.534L33.228 3.182A2.91 2.91 0 0 1 35.613.756a2.911 2.911 0 0 1 3.057 1.495l16.292 30.39 6.495-12.366a2.91 2.91 0 0 1 5.15 0L78.245 42.41 17.61 103.138Z" />
+      <path fill="#a52714" d="M68.099 126.18a8.728 8.728 0 0 1-8.51 0l-42.015-23.55-.102.647 42.115 23.61a8.728 8.728 0 0 0 8.51 0l42.48-23.61-.11-.67-42.37 23.575z" opacity=".2" />
+    </>
+  ),
+  androidstudio: (
+    <>
+      <path fill="#073042" d="M51.3 17.7H23.2C17.6 17.7 13 22.3 13 28c-.2 5.5 4.2 10.1 9.7 10.3h28.9l-.3-20.6z" />
+      <path fill="#4285F4" d="M115 109.3H23.2c-5.7 0-10.2-4.6-10.2-10.3V27.9c0 5.7 4.6 10.3 10.2 10.4h76.9s15-1.3 15 10v61z" />
+      <path fill="#3870B2" d="M72.2 72.9C76.3 69.8 77.1 64 74 60c-1.7-2.2-4.3-3.6-7.1-3.7h.3c.5-.1 1.1-.1 1.6 0v-5.7c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-16.9 36.2h11l7.8-16.6c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9l8.1 16.6h11.2L72.2 72.9zm-5.7-1.6c-3.2 0-5.7-2.6-5.7-5.8 0-3.2 2.6-5.7 5.8-5.6 1.5 0 2.8.6 3.9 1.6 2.3 2.2 2.3 5.8.1 8.1-1 1-2.5 1.7-4.1 1.7z" />
+      <path fill="#FFF" d="M45.2 22.7h39.4v7.2H45.2v-7.2z" />
+      <path fill="#073042" d="M63.5 59.8c3.1 0 5.7 2.6 5.6 5.8 0 3.1-2.6 5.7-5.8 5.6-3.1 0-5.6-2.6-5.6-5.7 0-1.5.6-2.9 1.7-4s2.6-1.7 4.1-1.7zm2.2-3.3v-6c0-.7-.3-1.3-.9-1.6-.9-.5-2-.2-2.5.7-.2.3-.3.6-.2 1v5.8c-5 .8-8.5 5.5-7.7 10.6v.1c.4 2.4 1.7 4.6 3.7 6l-21.3 45.7c-.8 1.6-.7 3.6.4 5.1 1.6 2.3 4.7 2.9 7 1.3.8-.5 1.4-1.3 1.8-2.1l14.2-30.4c.9-2 3.3-2.9 5.4-1.9.8.4 1.5 1.1 1.9 1.9L82 122.8c1.2 2.5 4.2 3.5 6.7 2.3 2.5-1.2 3.5-4.2 2.3-6.7L69.1 72.9c4-3.2 4.7-9.1 1.5-13.1-1.2-1.6-2.9-2.7-4.9-3.3" />
+      <path fill="#3DDC84" d="M78.8 29.1c-1.5 0-2.7-1.1-2.7-2.6 0-.7.3-1.5.8-2 1.1-1 2.7-1 3.8 0 .5.5.8 1.2.8 1.9-.1 1.5-1.2 2.6-2.7 2.7M49.2 29c-1.5 0-2.7-1.2-2.7-2.6 0-.7.3-1.4.8-1.9.9-1.1 2.6-1.3 3.7-.4h.1c1.1 1 1.2 2.7.2 3.8l-.3.4c-.5.5-1.2.8-1.9.8m30.5-16.2l5.3-9.2c.3-.5.1-1.1-.3-1.5-.5-.2-1-.1-1.3.3L77.8 12C69 8.1 59 8.1 50.3 12l-5.4-9.4c-.2-.3-.6-.6-1-.6s-.8.2-1 .6c-.2.3-.2.8 0 1.1l5.4 9.2C38.9 18 32.8 27.6 31.9 38.2h64.2c-.8-10.7-7-20.2-16.4-25.3" />
+      <path fill="#073042" d="M105.6 58.1h-4.2c-.2.1-.4.3-.4.6v66.5c0 .3.2.5.5.5h4.4c5.1 0 9.2-4.2 9.2-9.2V48.8c0 5.1-4.1 9.2-9.2 9.2h-.3z" />
+    </>
+  ),
+  git: (
+    <>
+      <path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 000 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 00-.001-11.501z" />
+    </>
+  ),
+}
+
+/** What sits on a tool tile: its logo when there is one, else the letters in `mark`. */
+function ToolMark({ mark }: { mark: string }) {
+  if (mark === "figma") return <FigmaMark />
+  if (mark === "flutter") return <FlutterMark />
+  if (!(mark in TOOL_LOGOS)) return <>{mark}</>
+  return (
+    <svg className="mgn-logo" viewBox="0 0 128 128" aria-hidden="true">
+      {TOOL_LOGOS[mark]}
     </svg>
   )
 }
@@ -2170,7 +2231,7 @@ function Skills({ info, tools, toolNote, intro, skills, groups, books, booksNote
                   onBlur={() => setOn(-1)}
                   onClick={() => setOn(i)}
                 >
-                  {t.mark === "figma" ? <FigmaMark /> : t.mark === "flutter" ? <FlutterMark /> : t.mark}
+                  <ToolMark mark={t.mark} />
                 </button>
               ))}
               <PenMark kind="oval" seed={13} padX={6} padY={6} />
