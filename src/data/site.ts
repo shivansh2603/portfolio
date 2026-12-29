@@ -28,6 +28,8 @@ export const portfolio: MarginaliaPortfolioTemplateProps = {
 	location: site.location,
 	title: 'Portfolio', // the giant word on the cover
 	docLabel: 'Curriculum Vitae',
+	// which sheets show, and in what order; page numbers follow this list
+	sections: ['cover', 'hello', 'experience', 'skills', 'projects', 'cases', 'facts', 'thanks'],
 	// the rubber stamp on the cover; set to null to hide it
 	stamp: {
 		ring: 'Available for work · 2026 · Ahmedabad ·',
@@ -46,24 +48,6 @@ export const portfolio: MarginaliaPortfolioTemplateProps = {
 		{ label: 'Right now', value: 'Associate Developer (Flutter) at Amnex' },
 		{ label: 'Focus', value: 'Flutter and native Android' },
 		{ label: 'Open to', value: 'New roles in 2026' }, // PLACEHOLDER: e.g. 'Full-time roles and freelance'
-	],
-
-	// ---------- Education
-	educationIntro: 'Computer Science at university, then straight into shipping production apps.',
-	education: [
-		{ title: 'B.Tech, Computer Science and Engineering', place: 'Galgotias University', period: '2021 – 2025', circled: true },
-		{ title: 'Google Play Academy: Store Listing', place: 'Google' },
-		{ title: 'Introduction to Android Mobile Application Development' },
-		{ title: 'AWS Academy Cloud Foundations', place: 'AWS Academy' },
-		{ title: 'AWS Academy Data Analytics', place: 'AWS Academy' },
-		{ title: 'Version Control' },
-	],
-	cvUrl: site.linkedin, // PLACEHOLDER: switch to your resume's full URL once the site is online
-	cvNote: 'my full profile',
-	languages: [
-		// PLACEHOLDER: your languages. value is how far the pen line goes, from 0 to 1
-		{ name: 'Hindi', level: 'native', value: 1 },
-		{ name: 'English', level: 'fluent', value: 0.85 },
 	],
 
 	// ---------- Experience
