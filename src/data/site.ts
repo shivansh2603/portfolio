@@ -24,7 +24,7 @@ export const site = {
 export const portfolio: MarginaliaPortfolioTemplateProps = {
 	name: site.name,
 	role: site.role,
-	year: '2026',
+	year: '2027',
 	location: site.location,
 	title: 'Portfolio', // the giant word on the cover
 	docLabel: 'Curriculum Vitae',
@@ -32,7 +32,7 @@ export const portfolio: MarginaliaPortfolioTemplateProps = {
 	sections: ['cover', 'hello', 'experience', 'skills', 'projects', 'cases', 'facts', 'thanks'],
 	// the rubber stamp on the cover; set to null to hide it
 	stamp: {
-		ring: 'Available for work · 2026 · Ahmedabad ·',
+		ring: 'Available for work · 2027 · Ahmedabad ·',
 		center: 'Open\nto work',
 		href: 'mailto:' + site.email,
 	},
@@ -47,7 +47,7 @@ export const portfolio: MarginaliaPortfolioTemplateProps = {
 		{ label: 'Based in', value: 'Ahmedabad, India' },
 		{ label: 'Right now', value: 'Associate Developer (Flutter) at Amnex' },
 		{ label: 'Focus', value: 'Flutter and native Android' },
-		{ label: 'Open to', value: 'New roles in 2026' }, // PLACEHOLDER: e.g. 'Full-time roles and freelance'
+		{ label: 'Open to', value: 'New roles in 2027' }, // PLACEHOLDER: e.g. 'Full-time roles and freelance'
 	],
 
 	// ---------- Experience
